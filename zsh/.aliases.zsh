@@ -20,7 +20,7 @@ alias ...="cd ../.."
 # ── Development ──────────────────────────
 alias v='nvim'
 alias p='python3'
-alias lzg='lazygit'
+alias lg='lazygit'
 alias lzd='lazydocker'
 # git
 alias gst='git status'
@@ -41,4 +41,4 @@ alias la='eza --icons --group-directories-first -lah'
 alias tree='eza --tree --group-directories-first --icons --all --ignore-glob=".git|.venv|.mypy_cache|__pycache__|.pytest_cache|.ruff_cache"'
 
 # ── Custom ──────────────────────────────
-alias backup="rsync -avh --info=progress2 --delete --delete-excluded --exclude-from='/home/user0/.rsync_exclude' ~/dev ~/Documents ~/Pictures ~/笔记 ~/.dotfiles ~/.icons ~/.themes ~/other/passwd_backup.kdbx ~/.local/share/backgrounds ~/.local/share/fonts ~/.gitconfig /media/user0/a74eefc6-14a9-436b-8df0-98af2fa02ee6/backup"
+alias backup="rsync -avh --info=progress2 --delete --delete-excluded --exclude-from='/home/user0/.rsync_exclude' ~/dev ~/Documents ~/Pictures ~/main_vault ~/.dotfiles ~/.icons ~/other/passwd_backup.kdbx ~/.local/share/backgrounds ~/.gitconfig /run/media/user0/a74eefc6-14a9-436b-8df0-98af2fa02ee6/backup"

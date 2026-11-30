@@ -3,10 +3,13 @@ if [[ -r "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh" ]]
 fi
 
 # ── Environment ──────────────────────────
-export PATH="$PATH:/home/user0/.local/bin"
+# export PATH="$HOME/.local/bin:$PATH"
 export TERM="xterm-256color"
-export EDITOR="/usr/local/bin/nvim"
-export MANPAGER="batcat -l man -p"
+export EDITOR="nvim"
+export VISUAL="nvim"
+export MANPAGER="bat -l man -p"
+export PATH="$HOME/.local/bin:$PATH"
+export PATH="$HOME/.cargo/bin:$PATH"
 
 export FZF_DEFAULT_COMMAND="fd --type f --hidden --follow --exclude .git"
 export FZF_CTRL_T_COMMAND="$FZF_DEFAULT_COMMAND"
@@ -58,8 +61,11 @@ autoload -U up-line-or-beginning-search
 autoload -U down-line-or-beginning-search
 zle -N up-line-or-beginning-search
 zle -N down-line-or-beginning-search
+bindkey -e
 bindkey "${terminfo[kcuu1]}" up-line-or-beginning-search
 bindkey "${terminfo[kcud1]}" down-line-or-beginning-search
+bindkey '^F' autosuggest-accept
+bindkey '^[[1;3C' forward-word
 bindkey "^[k" up-line-or-beginning-search
 bindkey "^[j" down-line-or-beginning-search
 bindkey '^[[Z' reverse-menu-complete
@@ -89,17 +95,17 @@ eval "$(uv generate-shell-completion zsh)"
 eval "$(uvx --generate-shell-completion zsh)"
 
 # Современный fzf вместо устаревших путей /usr/share/doc
-# if command -v fzf >/dev/null 2>&1; then
-#   eval "$(fzf --zsh)"
-# fi
-source /usr/share/doc/fzf/examples/key-bindings.zsh
-source /usr/share/doc/fzf/examples/completion.zsh
+if command -v fzf >/dev/null 2>&1; then
+  eval "$(fzf --zsh)"
+fi
+# source /usr/share/doc/fzf/examples/key-bindings.zsh
+# source /usr/share/doc/fzf/examples/completion.zsh
 # modules
 source ~/.aliases.zsh
 # local plugins
-source ~/.zsh/fzf-tab/fzf-tab.plugin.zsh
-source ~/.zsh/powerlevel10k/powerlevel10k.zsh-theme
-source ~/.zsh/zsh-autosuggestions/zsh-autosuggestions.zsh
-source ~/.zsh/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
+source ~/.zsh_plgs/fzf-tab/fzf-tab.plugin.zsh
+source ~/.zsh_plgs/powerlevel10k/powerlevel10k.zsh-theme
+source ~/.zsh_plgs/zsh-autosuggestions/zsh-autosuggestions.zsh
+source ~/.zsh_plgs/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
 
 [[ ! -f ~/.p10k.zsh ]] || source ~/.p10k.zsh
